@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-ivory: #FAF8F4;
+  --color-ivory-pure: #FFFDF9;
+  --color-ivory-warm: #F3EFE7;
+  --color-champagne: #C5A059;
+  --color-champagne-deep: #8C6A28;
+  --color-blush: #F4E6E4;
+  --color-blush-muted: #E8CFCB;
+  --color-ink: #181512;
+  --color-ink-muted: #575049;
+  --color-hairline: rgba(24, 21, 18, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne-deep);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes floatPetal {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 18s ease-out forwards;
+}
+
+.animate-float-petal {
+  animation: floatPetal 8s ease-in-out infinite;
+}
+
+.animate-float-petal-delayed {
+  animation: floatPetal 10s ease-in-out 2.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-zoom,
+  .animate-float-petal,
+  .animate-float-petal-delayed {
+    animation: none !important;
+  }
+}

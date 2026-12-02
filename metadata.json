@@ -1,0 +1,6 @@
+{
+  "name": "EVER AFTER – Luxury Weddings",
+  "description": "International luxury wedding planning, bespoke architectural floral design, and destination celebration atelier.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
